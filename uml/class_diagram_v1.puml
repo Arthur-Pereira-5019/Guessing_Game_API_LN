@@ -1,0 +1,303 @@
+@startuml
+
+static class Tabuleiro {
++ CartaGenerica obterCartaEm()
+}
+Tabuleiro <-- Partida
+
+class Partida {
+- List<Visualizador> visualizador
+- List<Participante> participantes
+- Professor condutor
+- EstadoDaPartida estado
+- Carta cartaAtual
+- Lista<Integer> dicasLidas
+- Map<Int, Int> embaralhamentoDicas
+- Participante participanteAtual
++ void iniciarPartida()
++ void passarAVez()
++ void recalcularPontuacaoBase()
++ void pularACarta()
++ Dica escolherADica(int dica)
++ Dica dicaAtual()
++ void iniciarCronometro()
++ void chuteCorreto()
++ void chuteErrado()
++ void concederPontuacao()
++ void distribuirPontuacao(Map<Participante, Integer> relacao)
++ void encerrarPartida()
++ Relatorio gerarRelatorio()
+}
+Partida --* ConfiguracaoPartida
+Partida --o Professor : "É conduzida por"
+Partida --* Visualizador : "É visualizada por"
+Partida --o Carta : "Carta atual"
+Partida --* Participante
+Partida --> Relatorio
+Partida --* EstadoDaPartida : "Estado
+
+class ConfiguracaoPartida {
+- RegraDeVisualizacao regraDeVisualizacao
+- boolean haveraoDebates
+- boolean antiCola
+- FluxoDePassagem fluxoDePassagemDeVez
+- boolean modoTimes
+}
+ConfiguracaoPartida --* FiltroDeConteudo
+ConfiguracaoPartida --+ FluxoDePassagem
+ConfiguracaoPartida --+ RegraDeVisualizacao
+
+abstract class EstadoDaPartida {
+- Partida contexto
++ pular()
++ avancar()
++ encerrar()
+}
+EstadoDaPartida *-- Partida : "Contexto"
+EstadoDaPartida <|-- EstadoConfiguracao
+EstadoDaPartida <|-- EstadoJogo
+EstadoDaPartida <|-- EstadoLendoCarta
+EstadoDaPartida <|-- EstadoLendoDica
+EstadoDaPartida <|-- EstadoAplicandoEfeito
+EstadoDaPartida <|-- EstadoDebatendo
+EstadoDaPartida <|-- EstadoPodio
+EstadoDaPartida <|-- EstadoRelatorio
+
+enum FluxoDePassagem {
+ALEATORIZAR
+MAIS_ATRAS
+MAIS_AFRENTE
+QUEM_ACERTOU
+PROXIMO
+}
+
+abstract Pontuavel {
+- Nome nome
+- int pontuacao
+- int impedidoPorQuantosTurnos
+- int numeroDeAcertos
+- int numeroDeCorrecoes
+- int numeroDeTermosPesquisa
+- int pontuacaoEmDebates
+- List<ReferenciaDeEstudos> sugestoesEstudo
+}
+Pontuavel <|-- ParticipanteRelatorio
+Pontuavel <|-- Participante
+Pontuavel --* ReferenciaDeEstudos
+
+class ParticipanteRelatorio {
+}
+
+abstract Participante {
+- Icone icone
++ void concederPontuacao (int pontuacao)
++ ParticipanteRelatorio gerarRelatorio()
++ void acertouCarta(Carta carta)
++ void errouCarta(Carta carta)
+}
+Participante <|-- Aluno
+Participante <|-- Time
+Participante --* Icone
+
+class Aluno {
+
+}
+
+class Time {
+- List<Aluno> integrantes
+}
+Time --o Aluno
+
+
+interface Icone {
++ String obterDadosExibicao()
+}
+Icone <|.. Foto
+Icone <|.. Cor
+
+class Foto {
+- Desenho desenho
+}
+Foto --o Desenho
+
+class Desenho {
+- String nome
+- String resource
+}
+
+class Cor {
+- String hexCor
+}
+
+class FiltroDeConteudo {
+- FaixaEtaria faixaEtaria
+- boolean tematicaAfroReligiosa
+- boolean tematicaGenero
+- boolean tematicaGeneroSexualidade
+- List<Regiao> regioesDoFiltro
++ match()
+}
+FiltroDeConteudo --o Regiao
+FiltroDeConteudo --+ FaixaEtaria
+
+class Regiao {
+- Nome nome
+- List<Regiao> subRegioes
+- NívelDaRegiao nivelDaRegiao
+}
+Regiao --o Regiao : "Sub-regiões"
+Regiao --+ NivelDeRegiao
+
+enum NivelDeRegiao {
+VIZINHANÇA
+BAIRRO
+MUNICÍPIO
+REGIÃO
+ESTADO
+PAÍS
+- int nivel
+}
+
+class CartaGenerica {
+- FiltroDeConteudo FiltroDeConteudo
+}
+CartaGenerica --o FiltroDeConteudo
+CartaGenerica <|-- Noticia
+CartaGenerica <|-- CartaGenericaComMaterial
+
+class CartaGenericaComMaterial {
+- ReferenciaDeEstudos referencia
+}
+
+class Sugestao {
+- Professor autor
+- String tituloSugestao
+- String textoSugestao
+}
+Sugestao --o Professor: "Autor"
+CartaGenericaComMaterial <|-- Carta
+CartaGenericaComMaterial <|-- Discussao
+CartaGenericaComMaterial --o ReferenciaDeEstudos
+
+
+class Noticia {
+- String descricao
+- Map<EfeitoNoticia, List<Integer>> efeitosParametrizados
+}
+
+class Discussao {
+
+}
+
+class Carta {
+- String nomePrincipal
+- List<String> outrosNomes
+- List<Dica> dicas
+- CategoriaCarta categoriaCarta
+- int dificuldade
++ int obterTempoLeitura()
++ boolean eDificil()
+}
+Carta --* Dica
+Carta --+ CategoriaCarta
+
+
+enum CategoriaCarta {
+FIGURA
+LOCAL
+CULTURA
+HISTÓRIA
+
+}
+
+class Dica {
+- String textoBase
+- TermoDica termosAssociados
+}
+
+Dica --* TermoDica
+class TermoDica {
+- String termo
+- String significado
+- int pontuacaoAssociada
+- TipoTermoDica tipoTermoDica
+}
+TermoDica --+ TipoTermoDica
+
+enum TipoTermoDica {
+PESQUISA
+DEFASADO
+- String informacaoAoCondutor
+}
+
+
+enum RegraDeVisualizacao {
+NUNCA
+SEMPRE
+ENTRAR_AGORA
+}
+
+abstract class Usuario {
+- Nome nome
+- Senha senha
+- Email email
++ boolean contaEVerificada()
+}
+Usuario <|-- Administrador
+Usuario <|-- Professor
+
+class Administrador  {
+}
+
+class Professor {
+- boolean contaVerificada
+- PedidoVerificacao pedidoSubmetido
++ void verificarConta()
+}
+
+enum FaixaEtaria {
+LIVRE
+MAIS_10
+MAIS_12
+MAIS_14
+MAIS_16
+MAIS_18
+}
+
+class ReferenciaDeEstudos {
+String nome
+String richTExt
+}
+
+class Relatorio {
+- List<Participante> altoDesempenho
+- List<Participante> baixoDesempenho
+- int medianaTentativas
+- List<Carta> vistas
+- List<Carta> acertadas
+- List<ParticipanteRelatorio> relatoriosParticipante
++ List<ReferenciaDeEstudos> obterListaDeEstudos()
++ void exportarPDF()
++ void exportarJDE()
+}
+Relatorio --o ParticipanteRelatorio
+Relatorio --> ReferenciaDeEstudos
+
+class Medalha {
+- Criterio criterio
+- String titulo
+- Desenho desenho
+- int peso
+}
+Medalha --o Desenho
+Medalha --o CriterioMedalha
+
+class CriterioMedalha {
+- Predicate<Pontuavel> requisito
+}
+
+@enduml
+
+
+
+
