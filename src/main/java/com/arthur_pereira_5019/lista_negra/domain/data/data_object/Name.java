@@ -4,29 +4,42 @@ import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainExcept
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
+import static com.arthur_pereira_5019.lista_negra.infrastructure.SystemConstants.MAX_NAME_LENGTH;
+import static com.arthur_pereira_5019.lista_negra.infrastructure.SystemConstants.MIN_NAME_LENGTH;
+
 @Embeddable
 public class Name {
     @Column(name = "name")
     private String name;
 
+    public Name(String name) {
+        validateName(name);
+        this.name = name;
+    }
+
     protected Name() {
     }
 
-    public void validateName() {
+    public void validateName(String name) {
         if(name == null || name.isEmpty()) {
-            throw new DomainException("");
+            throw new DomainException("Name cannot be empty or null!");
+        }
+        if(name.length() < MIN_NAME_LENGTH) {
+            throw new DomainException("Name must have at least "+MIN_NAME_LENGTH+" characters!");
+        }
+        if(name.length() > MAX_NAME_LENGTH) {
+            throw new DomainException("Name must have at last "+MAX_NAME_LENGTH+" characters!");
         }
     }
 
-    public Name(String name) {
-        this.name = name;
-    }
+
 
     public String getName() {
         return name;
     }
 
     public void setName(String name) {
+        validateName(name);
         this.name = name;
     }
 }
