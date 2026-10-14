@@ -1,11 +1,11 @@
-package com.arthur_pereira_5019.lista_negra.domain.data.data_object;
+package com.arthur_pereira_5019.lista_negra.domain.model.data.data_object;
 
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
-import static com.arthur_pereira_5019.lista_negra.infrastructure.SystemConstants.MAX_NAME_LENGTH;
-import static com.arthur_pereira_5019.lista_negra.infrastructure.SystemConstants.MIN_NAME_LENGTH;
+import static com.arthur_pereira_5019.lista_negra.domain.policy.TextPolicy.MAX_NAME_LENGTH;
+import static com.arthur_pereira_5019.lista_negra.domain.policy.TextPolicy.MIN_NAME_LENGTH;
 
 @Embeddable
 public class Name {
@@ -37,6 +37,7 @@ public class Name {
     public String getName() {
         return name;
     }
+
 
     public void setName(String name) {
         validateName(name);

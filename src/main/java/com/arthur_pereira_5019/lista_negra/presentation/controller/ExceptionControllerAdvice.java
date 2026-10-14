@@ -1,4 +1,4 @@
-package com.arthur_pereira_5019.lista_negra.controller;
+package com.arthur_pereira_5019.lista_negra.presentation.controller;
 
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainException;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ExceptionResult;

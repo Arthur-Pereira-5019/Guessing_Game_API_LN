@@ -1,6 +1,6 @@
 package com.arthur_pereira_5019.lista_negra.domain.model;
 
-import com.arthur_pereira_5019.lista_negra.domain.data.enumerated.AdvisoryRating;
+import com.arthur_pereira_5019.lista_negra.domain.model.data.enumerated.AdvisoryRating;
 import jakarta.persistence.Entity;
 
 import java.util.List;
