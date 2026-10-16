@@ -9,7 +9,7 @@ import static com.arthur_pereira_5019.lista_negra.domain.policy.TextPolicy.MIN_N
 
 @Embeddable
 public class Name {
-    @Column(name = "name")
+    @Column(name = "name", length = MAX_NAME_LENGTH)
     private String name;
 
     public Name(String name) {

@@ -12,20 +12,27 @@ public class RegionService {
     @Autowired
     private RegionRepository regionRepository;
 
-    public void saveRegion(Region region) {
-        regionRepository.save(region);
+    public Region saveRegion(Region region) {
+        return regionRepository.save(region);
     }
 
-    public void appendSubRegion(Long id, Region b) {
-        Region region = findRegionById(id);
-        region.appendRegion(b);
-        saveRegion(region);
+    public Region appendSubRegion(Long idA, Long idB) {
+        Region regionA = findRegionById(idA);
+        Region regionB = findRegionById(idB);
+        regionA.appendRegion(regionB);
+        return saveRegion(regionA);
     }
 
-    public void removeSubRegion(Long id, Region b) {
+    public Region removeSubRegion(Long idA, Long idB) {
+        Region regionA = findRegionById(idA);
+        Region regionB = findRegionById(idB);
+        regionA.removeRegion(regionB);
+        return saveRegion(regionA);
+    }
+
+    public void deleteRegion(Long id) {
         Region region = findRegionById(id);
-        region.removeRegion(b);
-        saveRegion(region);
+        regionRepository.delete(region);
     }
 
     public Region findRegionById(Long id) {

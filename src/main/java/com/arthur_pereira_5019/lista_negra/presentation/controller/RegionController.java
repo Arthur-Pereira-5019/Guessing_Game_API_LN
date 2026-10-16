@@ -1,14 +1,53 @@
 package com.arthur_pereira_5019.lista_negra.presentation.controller;
 
+import com.arthur_pereira_5019.lista_negra.application.RegionService;
+import com.arthur_pereira_5019.lista_negra.domain.model.Region;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.RegionCreationDTO;
-import com.arthur_pereira_5019.lista_negra.presentation.dto.RegionExhibitionDTO;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.arthur_pereira_5019.lista_negra.presentation.dto.SimplifiedRegionExhibitionDTO;
+import com.arthur_pereira_5019.lista_negra.presentation.mapper.RegionMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
 
-@RestController
+@RestController()
+@RequestMapping("/api/region/")
 public class RegionController {
-    @RequestMapping("")
-    public RegionExhibitionDTO createRegion(RegionCreationDTO regionCreationDTO) {
+    @Autowired
+    private RegionService regionService;
 
+    @Autowired
+    private RegionMapper regionMapper;
+
+    @PostMapping("create")
+    public SimplifiedRegionExhibitionDTO createRegion(RegionCreationDTO regionCreationDTO) {
+        Region region = regionMapper.fromRegionCreation(regionCreationDTO);
+        Region persistedRegion = regionService.saveRegion(region);
+        return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
     }
+
+    @GetMapping("find/{idA}")
+    public SimplifiedRegionExhibitionDTO findRegion(@PathVariable("id") Long id) {
+        Region persistedRegion = regionService.findRegionById(id);
+        return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
+    }
+
+    @DeleteMapping("delete")
+    public SimplifiedRegionExhibitionDTO deleteRegion(RegionCreationDTO regionCreationDTO) {
+        Region region = regionMapper.fromRegionCreation(regionCreationDTO);
+        Region persistedRegion = regionService.saveRegion(region);
+        return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
+    }
+
+    @PutMapping("append/{idA}/{idB}")
+    public SimplifiedRegionExhibitionDTO appendRegion(@PathVariable("idA") Long idA, @PathVariable("idB") Long idB) {
+        Region persistedRegion = regionService.appendSubRegion(idA, idB);
+        return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
+    }
+
+    @PutMapping("detach/{idA}/{idB}")
+    public SimplifiedRegionExhibitionDTO detachRegion(@PathVariable("idA") Long idA, @PathVariable("idB") Long idB) {
+        Region persistedRegion = regionService.removeSubRegion(idA, idB);
+        return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
+    }
+
+
 }

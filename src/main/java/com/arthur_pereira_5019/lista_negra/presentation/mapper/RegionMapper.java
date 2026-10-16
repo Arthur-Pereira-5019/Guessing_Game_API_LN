@@ -1,17 +1,34 @@
 package com.arthur_pereira_5019.lista_negra.presentation.mapper;
 
+import com.arthur_pereira_5019.lista_negra.domain.model.data.data_object.Name;
+import com.arthur_pereira_5019.lista_negra.presentation.dto.NoDepthRegionExhibitionDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.RegionCreationDTO;
-import com.arthur_pereira_5019.lista_negra.presentation.dto.RegionExhibitionDTO;
 import com.arthur_pereira_5019.lista_negra.domain.model.Region;
+import com.arthur_pereira_5019.lista_negra.presentation.dto.SimplifiedRegionExhibitionDTO;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class RegionMapper {
-    public RegionCreationDTO regionCreation(Region region) {
+    public RegionCreationDTO toRegionCreation(Region region) {
         return new RegionCreationDTO(region.getName().getName(), region.getRegionLevel());
     }
 
-    public RegionExhibitionDTO regionExhibition(Region region) {
-        return new RegionExhibitionDTO(region.getName().getName(), region.getSubRegions(), region.getRegionLevel());
+    public SimplifiedRegionExhibitionDTO toSimplifiedRegionExhibition(Region region) {
+        return new SimplifiedRegionExhibitionDTO(region.getId(), region.getName().getName(), toNoDepthRegionExhibition(region), toNoDepthRegionExhibitionList(region.getSubRegions()), region.getRegionLevel());
+    }
+
+    public List<NoDepthRegionExhibitionDTO> toNoDepthRegionExhibitionList(List<Region> regions) {
+        return regions.stream().map(this::toNoDepthRegionExhibition).toList();
+    }
+
+    public NoDepthRegionExhibitionDTO toNoDepthRegionExhibition(Region region) {
+        return new NoDepthRegionExhibitionDTO(region.getId(), region.getName().getName(), region.getRegionLevel());
+    }
+
+    public Region fromRegionCreation(RegionCreationDTO region) {
+        return new Region(new Name(region.name()), region.regionLevel(), new ArrayList<>());
     }
 }

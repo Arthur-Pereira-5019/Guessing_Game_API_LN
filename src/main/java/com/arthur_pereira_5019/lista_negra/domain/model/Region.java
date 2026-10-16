@@ -18,11 +18,14 @@ public class Region {
     @Column
     private Name name;
 
+    @ManyToOne()
+    private Region superRegion;
+
     /**
      * List regions that are contained by this bigger region, useful to suggest other regions to the
      * front-end user creating a new Region filter.
      */
-    @Column
+    @OneToMany(mappedBy = "superRegion")
     private List<Region> subRegions;
 
     @Column
@@ -51,6 +54,7 @@ public class Region {
     }
 
     public void appendRegion(Region region) {
+        region.setSuperRegion(this);
         if(region.getRegionLevel().level != regionLevel.level-1) {
             throw new DomainException("An Sub Region may only be appended if it's directly one level above the Super region.");
         }
@@ -67,5 +71,21 @@ public class Region {
 
     public void setSubRegions(List<Region> subRegions) {
         this.subRegions = subRegions;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setRegionLevel(RegionLevel regionLevel) {
+        this.regionLevel = regionLevel;
+    }
+
+    public Region getSuperRegion() {
+        return superRegion;
+    }
+
+    public void setSuperRegion(Region superRegion) {
+        this.superRegion = superRegion;
     }
 }
