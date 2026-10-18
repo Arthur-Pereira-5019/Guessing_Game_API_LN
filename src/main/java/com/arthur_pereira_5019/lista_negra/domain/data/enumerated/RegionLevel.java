@@ -1,4 +1,4 @@
-package com.arthur_pereira_5019.lista_negra.domain.model.data.enumerated;
+package com.arthur_pereira_5019.lista_negra.domain.data.enumerated;
 
 public enum RegionLevel {
     NEIGHBOURHOOD(0),

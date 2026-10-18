@@ -1,6 +1,6 @@
 package com.arthur_pereira_5019.lista_negra.presentation.mapper;
 
-import com.arthur_pereira_5019.lista_negra.domain.model.data.data_object.Name;
+import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Name;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.NoDepthRegionExhibitionDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.RegionCreationDTO;
 import com.arthur_pereira_5019.lista_negra.domain.model.Region;
@@ -13,11 +13,11 @@ import java.util.List;
 @Service
 public class RegionMapper {
     public RegionCreationDTO toRegionCreation(Region region) {
-        return new RegionCreationDTO(region.getName().getName(), region.getRegionLevel());
+        return new RegionCreationDTO(region.getName().getValue(), region.getRegionLevel());
     }
 
     public SimplifiedRegionExhibitionDTO toSimplifiedRegionExhibition(Region region) {
-        return new SimplifiedRegionExhibitionDTO(region.getId(), region.getName().getName(), toNoDepthRegionExhibition(region), toNoDepthRegionExhibitionList(region.getSubRegions()), region.getRegionLevel());
+        return new SimplifiedRegionExhibitionDTO(region.getId(), region.getName().getValue(), toNoDepthRegionExhibition(region), toNoDepthRegionExhibitionList(region.getSubRegions()), region.getRegionLevel());
     }
 
     public List<NoDepthRegionExhibitionDTO> toNoDepthRegionExhibitionList(List<Region> regions) {
@@ -25,7 +25,7 @@ public class RegionMapper {
     }
 
     public NoDepthRegionExhibitionDTO toNoDepthRegionExhibition(Region region) {
-        return new NoDepthRegionExhibitionDTO(region.getId(), region.getName().getName(), region.getRegionLevel());
+        return new NoDepthRegionExhibitionDTO(region.getId(), region.getName().getValue(), region.getRegionLevel());
     }
 
     public Region fromRegionCreation(RegionCreationDTO region) {

@@ -1,7 +1,7 @@
 package com.arthur_pereira_5019.lista_negra.domain.model;
 
-import com.arthur_pereira_5019.lista_negra.domain.model.data.data_object.Name;
-import com.arthur_pereira_5019.lista_negra.domain.model.data.enumerated.RegionLevel;
+import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Name;
+import com.arthur_pereira_5019.lista_negra.domain.data.enumerated.RegionLevel;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainException;
 import jakarta.persistence.*;
 

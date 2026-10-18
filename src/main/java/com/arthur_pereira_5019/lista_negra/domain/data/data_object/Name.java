@@ -1,4 +1,4 @@
-package com.arthur_pereira_5019.lista_negra.domain.model.data.data_object;
+package com.arthur_pereira_5019.lista_negra.domain.data.data_object;
 
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainException;
 import jakarta.persistence.Column;
@@ -34,12 +34,12 @@ public class Name {
 
 
 
-    public String getName() {
+    public String getValue() {
         return name;
     }
 
 
-    public void setName(String name) {
+    public void setValue(String name) {
         validateName(name);
         this.name = name;
     }

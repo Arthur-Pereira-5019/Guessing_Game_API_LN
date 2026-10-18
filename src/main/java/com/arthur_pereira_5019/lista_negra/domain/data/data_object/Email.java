@@ -1,0 +1,41 @@
+package com.arthur_pereira_5019.lista_negra.domain.data.data_object;
+
+import com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy;
+import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainException;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+import static com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy.*;
+
+@Embeddable
+public class Email {
+    @Column(length = UserPolicy.MAX_EMAIL_LENGTH)
+    private String email;
+
+    public Email(String email) {
+        validate(email);
+        this.email = email;
+    }
+
+    public Email() {
+    }
+
+    public String getValue() {
+        return email;
+    }
+
+    public void setValue(String email) {
+        validate(email);
+        this.email = email;
+    }
+
+    private void validate(String email) {
+        if(email == null || email.isBlank()) {
+            throw new DomainException("E-Mail cannot be empty or null!");
+        }
+        int length = email.length();
+        if(length < MIN_EMAIL_LENGTH || length > MAX_EMAIL_LENGTH || !email.matches(EMAIL_REGEX)) {
+            throw new DomainException("Please provide an valid E-Mail!");
+        }
+    }
+}
