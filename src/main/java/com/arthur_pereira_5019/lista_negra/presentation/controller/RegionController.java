@@ -1,6 +1,6 @@
 package com.arthur_pereira_5019.lista_negra.presentation.controller;
 
-import com.arthur_pereira_5019.lista_negra.application.RegionService;
+import com.arthur_pereira_5019.lista_negra.application.service.RegionService;
 import com.arthur_pereira_5019.lista_negra.domain.model.Region;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.RegionCreationDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.SimplifiedRegionExhibitionDTO;

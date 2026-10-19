@@ -1,9 +1,8 @@
-package com.arthur_pereira_5019.lista_negra.application;
+package com.arthur_pereira_5019.lista_negra.application.service;
 
 import com.arthur_pereira_5019.lista_negra.domain.model.Region;
 import com.arthur_pereira_5019.lista_negra.domain.repository.RegionRepository;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ResourceNotFoundException;
-import com.arthur_pereira_5019.lista_negra.presentation.dto.RegionCreationDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
