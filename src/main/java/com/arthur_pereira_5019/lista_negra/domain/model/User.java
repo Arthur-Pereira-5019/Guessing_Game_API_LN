@@ -59,4 +59,6 @@ public abstract class User implements UserDetails {
     public void setPassword(Password password) {
         this.password = password;
     }
+
+    public abstract void verifyAccount();
 }

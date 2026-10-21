@@ -9,7 +9,7 @@ import static com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy.*;
 
 @Embeddable
 public class Email {
-    @Column(length = UserPolicy.MAX_EMAIL_LENGTH)
+    @Column(length = UserPolicy.MAX_EMAIL_LENGTH, unique = true)
     private String email;
 
     public Email(String email) {

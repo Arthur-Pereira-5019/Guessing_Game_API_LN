@@ -1,9 +1,13 @@
 package com.arthur_pereira_5019.lista_negra.domain.model;
 
+import com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.util.Collection;
 import java.util.List;
+
+import static com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy.VERIFIED_TEACHER_AUTHORITIES;
 
 public class Teacher extends User{
     private boolean verifiedAccount;
@@ -15,7 +19,7 @@ public class Teacher extends User{
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        return VERIFIED_TEACHER_AUTHORITIES;
     }
 
     @Override
@@ -23,6 +27,7 @@ public class Teacher extends User{
         return this.getEmail().getValue();
     }
 
+    @Override
     public void verifyAccount() {
         verifiedAccount = true;
     }

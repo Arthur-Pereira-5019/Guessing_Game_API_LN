@@ -1,5 +1,12 @@
 package com.arthur_pereira_5019.lista_negra.domain.policy;
 
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
 public class UserPolicy {
     public static final int MIN_PASSWORD_LENGTH = 8;
     public static final int MAX_PASSWORD_LENGTH = 128;
@@ -8,6 +15,18 @@ public class UserPolicy {
     public static final String DIGIT_REGEX = ".*[0-9].*";
     public static final String SPECIAL_CHARACTER_REGEX = ".*[^a-zA-Z0-9].*";
 
+    public static final Collection<? extends GrantedAuthority> TEACHER_AUTHORITIES = new ArrayList<>(List.of(
+            new SimpleGrantedAuthority("CREATE_MATCH"))
+    );
+
+    public static final Collection<? extends GrantedAuthority> VERIFIED_TEACHER_AUTHORITIES = new ArrayList<>(List.of(
+            new SimpleGrantedAuthority("CREATE_MATCH"),
+            new SimpleGrantedAuthority("SUGGEST"))
+    );
+
+    public static final Collection<? extends GrantedAuthority> ADMINISTRATOR_AUTHORITIES = new ArrayList<>(List.of(
+            new SimpleGrantedAuthority("MODERATE"))
+    );
 
     public static final int MIN_EMAIL_LENGTH = 4;
     public static final int MAX_EMAIL_LENGTH = 256;
