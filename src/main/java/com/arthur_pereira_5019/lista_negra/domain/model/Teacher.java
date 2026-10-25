@@ -1,5 +1,8 @@
 package com.arthur_pereira_5019.lista_negra.domain.model;
 
+import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Email;
+import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Name;
+import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Password;
 import com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -10,7 +13,7 @@ import java.util.List;
 import static com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy.VERIFIED_TEACHER_AUTHORITIES;
 
 public class Teacher extends User{
-    private boolean verifiedAccount;
+    private boolean verifiedAccount = false;
 
     @Override
     boolean isAccountVerified() {
@@ -30,5 +33,9 @@ public class Teacher extends User{
     @Override
     public void verifyAccount() {
         verifiedAccount = true;
+    }
+
+    public Teacher(Email email, Name exhibitionName, Password password) {
+        super(email, exhibitionName, password);
     }
 }
