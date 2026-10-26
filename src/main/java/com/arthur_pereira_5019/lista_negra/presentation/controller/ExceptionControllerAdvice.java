@@ -2,6 +2,7 @@ package com.arthur_pereira_5019.lista_negra.presentation.controller;
 
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainException;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ExceptionResult;
+import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ServerSideException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -9,10 +10,13 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.WebRequest;
 
 import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @RestController
 @ControllerAdvice
@@ -31,19 +35,25 @@ public class ExceptionControllerAdvice {
 //        return new RedirectView("/");
 //    }
 
-    @ExceptionHandler(Exception.class)
+    @ExceptionHandler(RuntimeException.class)
     public final ResponseEntity<ExceptionResult> handleAllExceptions(Exception ex, WebRequest request) {
-        ExceptionResult exceptionResponse = new ExceptionResult(ex.getMessage(), new Date(), request.getDescription(false));
-        ex.printStackTrace();
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(exceptionResponse);
+        Logger.getGlobal().log(Level.WARNING, "Untreated exception of type: " + ex.getMessage());
+        return handlerDefaultResult(ex, request);
     }
 
     @ExceptionHandler(DomainException.class)
     public final ResponseEntity<ExceptionResult> handleDomainExceptions(Exception ex, WebRequest request) {
+        return handlerDefaultResult(ex, request);
+    }
+
+    @ExceptionHandler(ServerSideException.class)
+    public final ResponseEntity<ExceptionResult> handleServersideExceptions(Exception ex, WebRequest request) {
+        return handlerDefaultResult(ex, request);
+    }
+
+    public final ResponseEntity<ExceptionResult> handlerDefaultResult(Exception ex, WebRequest request) {
         ExceptionResult exceptionResponse = new ExceptionResult(ex.getMessage(), new Date(), request.getDescription(false));
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+        return ResponseEntity.status(ex.getClass().getAnnotation(ResponseStatus.class).code())
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(exceptionResponse);
     }

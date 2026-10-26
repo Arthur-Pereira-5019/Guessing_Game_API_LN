@@ -1,10 +1,10 @@
 package com.arthur_pereira_5019.lista_negra.presentation.mapper;
 
 import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Name;
-import com.arthur_pereira_5019.lista_negra.presentation.dto.NoDepthRegionExhibitionDTO;
-import com.arthur_pereira_5019.lista_negra.presentation.dto.RegionCreationDTO;
+import com.arthur_pereira_5019.lista_negra.presentation.dto.region.NoDepthRegionExhibitionDTO;
+import com.arthur_pereira_5019.lista_negra.presentation.dto.region.RegionCreationDTO;
 import com.arthur_pereira_5019.lista_negra.domain.model.Region;
-import com.arthur_pereira_5019.lista_negra.presentation.dto.SimplifiedRegionExhibitionDTO;
+import com.arthur_pereira_5019.lista_negra.presentation.dto.region.SimplifiedRegionExhibitionDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

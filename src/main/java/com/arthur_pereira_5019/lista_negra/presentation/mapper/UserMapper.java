@@ -27,4 +27,5 @@ public class UserMapper {
         }
         throw new RuntimeException("Cannot create abstract User Simple Exhibition DTO!");
     }
+
 }

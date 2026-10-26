@@ -5,6 +5,7 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import jakarta.servlet.http.Cookie;
+import org.springframework.http.ResponseCookie;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -40,12 +41,8 @@ public class TokenService {
         return LocalDateTime.now().plusDays(14).toInstant(ZoneOffset.of("+0"));
     }
 
-    public Cookie generateCookie(String token) {
-        Cookie cookie = new Cookie("jwt", token);
-        cookie.setHttpOnly(true);
-        cookie.setSecure(true);
-        cookie.setPath("/");
-        cookie.setMaxAge(50400);
-        return cookie;
+    public ResponseCookie generateCookie(String token) {
+        return ResponseCookie.from("jwt", token).httpOnly(true).secure(true).
+                path("/").maxAge(50400).build();
     }
 }
