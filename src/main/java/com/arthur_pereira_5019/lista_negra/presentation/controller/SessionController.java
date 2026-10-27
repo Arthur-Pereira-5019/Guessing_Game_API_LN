@@ -4,10 +4,7 @@ import com.arthur_pereira_5019.lista_negra.application.service.UserService;
 import com.arthur_pereira_5019.lista_negra.domain.model.User;
 import com.arthur_pereira_5019.lista_negra.infrastructure.configuration.TokenService;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.session.LoginDTO;
-import com.arthur_pereira_5019.lista_negra.presentation.dto.user.TeacherCreationDTO;
-import com.arthur_pereira_5019.lista_negra.presentation.dto.user.TeacherSimpleExhibitionDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.mapper.UserMapper;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -40,7 +37,7 @@ public class SessionController {
         var usernamePassword = new UsernamePasswordAuthenticationToken(user, rawPassword);
         var auth = this.authenticationManager.authenticate(usernamePassword);
         var token = tokenService.generateToken((User) auth.getPrincipal());
-        return tokenService.generateCookie(token);
+        return tokenService.generateResponseCookie(token);
     }
 
     @PostMapping("/login")
@@ -49,7 +46,7 @@ public class SessionController {
         var auth = authenticationManager.authenticate(usernamePassword);
         var token = tokenService.generateToken((User) auth.getPrincipal());
         return ResponseEntity.ok()
-                .header(HttpHeaders.SET_COOKIE, tokenService.generateCookie(token).toString())
+                .header(HttpHeaders.SET_COOKIE, tokenService.generateResponseCookie(token).toString())
                 .body("User logged in with success!");
     }
 }

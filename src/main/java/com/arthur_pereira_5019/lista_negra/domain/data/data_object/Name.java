@@ -21,7 +21,7 @@ public class Name {
     }
 
     public void validateName(String name) {
-        if(name == null || name.isEmpty()) {
+        if(name == null || name.isBlank()) {
             throw new DomainException("Name cannot be empty or null!");
         }
         if(name.length() < MIN_NAME_LENGTH) {

@@ -17,7 +17,7 @@ public class Email {
         this.email = email;
     }
 
-    public Email() {
+    protected Email() {
     }
 
     public String getValue() {
