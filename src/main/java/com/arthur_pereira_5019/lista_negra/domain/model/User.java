@@ -6,7 +6,8 @@ import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Password;
 import jakarta.persistence.*;
 import org.springframework.security.core.userdetails.UserDetails;
 
-@MappedSuperclass
+@Entity
+@Inheritance(strategy = InheritanceType.JOINED)
 public abstract class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

@@ -37,7 +37,8 @@ public class ExceptionControllerAdvice {
 
     @ExceptionHandler(RuntimeException.class)
     public final ResponseEntity<ExceptionResult> handleAllExceptions(Exception ex, WebRequest request) {
-        Logger.getGlobal().log(Level.WARNING, "Untreated exception of type: " + ex.getMessage());
+        Logger.getGlobal().log(Level.WARNING, "Untreated exception of type: " + ex.getClass() + " with message " + ex.getMessage());
+        ex.printStackTrace();
         ExceptionResult exceptionResponse = new ExceptionResult(ex.getMessage(), new Date(), request.getDescription(false));
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .contentType(MediaType.APPLICATION_JSON)

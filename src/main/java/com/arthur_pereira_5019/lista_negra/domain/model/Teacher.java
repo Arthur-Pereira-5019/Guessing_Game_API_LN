@@ -40,4 +40,8 @@ public class Teacher extends User{
     public Teacher(Email email, Name exhibitionName, Password password) {
         super(email, exhibitionName, password);
     }
+
+    protected Teacher() {
+
+    }
 }

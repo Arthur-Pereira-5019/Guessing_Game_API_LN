@@ -1,5 +1,6 @@
 package com.arthur_pereira_5019.lista_negra.application.service;
 
+import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Email;
 import com.arthur_pereira_5019.lista_negra.domain.model.Teacher;
 import com.arthur_pereira_5019.lista_negra.domain.model.User;
 import com.arthur_pereira_5019.lista_negra.domain.repository.UserRepository;
@@ -16,7 +17,8 @@ public class UserService implements UserDetailsService {
     private UserRepository userRepository;
 
     public UserDetails loadUserByUsername(String login) {
-        return userRepository.findByEmail(login).orElseThrow(() -> new ResourceNotFoundException("Couldn't find user with the provided E-Mail"));
+        Email email = new Email(login);
+        return userRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("Couldn't find user with the provided E-Mail"));
     }
 
     public User saveUser(User user) {

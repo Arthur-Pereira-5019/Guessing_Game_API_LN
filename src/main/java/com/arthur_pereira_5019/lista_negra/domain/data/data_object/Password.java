@@ -4,6 +4,7 @@ import com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import static com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy.*;
 
@@ -14,7 +15,7 @@ public class Password {
 
     public Password(String password) {
         validate(password);
-        this.password = password;
+        this.password = encrypt(password);
     }
 
     public Password() {
@@ -50,4 +51,9 @@ public class Password {
             throw new DomainException("Password must contain at least one special character!");
         }
     }
+
+    public String encrypt(String rawPassword) {
+        return new BCryptPasswordEncoder().encode(rawPassword);
+    }
+
 }

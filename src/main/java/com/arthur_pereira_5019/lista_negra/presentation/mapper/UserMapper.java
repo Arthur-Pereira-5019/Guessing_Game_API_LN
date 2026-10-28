@@ -4,11 +4,8 @@ import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Email;
 import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Name;
 import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Password;
 import com.arthur_pereira_5019.lista_negra.domain.model.Teacher;
-import com.arthur_pereira_5019.lista_negra.domain.model.User;
-import com.arthur_pereira_5019.lista_negra.presentation.controller.UserSimpleExhibitionDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.user.TeacherCreationDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.user.TeacherSimpleExhibitionDTO;
-import com.arthur_pereira_5019.lista_negra.presentation.dto.user.UserCreationDTO;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -21,7 +18,7 @@ public class UserMapper {
     }
 
     public TeacherSimpleExhibitionDTO toTeacherSimpleExhibitionDTO(Teacher user) {
-        return new TeacherSimpleExhibitionDTO(user.getUsername(), user.getEmail().getValue(), user.getId());
+        return new TeacherSimpleExhibitionDTO(user.getExhibitionName().getValue(), user.getEmail().getValue(), user.getId());
     }
 
 }
