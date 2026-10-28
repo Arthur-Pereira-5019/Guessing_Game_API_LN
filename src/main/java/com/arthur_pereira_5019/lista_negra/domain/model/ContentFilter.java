@@ -1,10 +1,7 @@
 package com.arthur_pereira_5019.lista_negra.domain.model;
 
 import com.arthur_pereira_5019.lista_negra.domain.data.enumerated.AdvisoryRating;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 import java.util.List;
 
@@ -14,9 +11,17 @@ public class ContentFilter {
     @Id
     @GeneratedValue
     private Long id;
+
+    @Enumerated
     private AdvisoryRating advisoryRating;
+
+    @Column
     private boolean afroReligiousTopics;
+
+    @Column
     private boolean genderTopics;
+
+    @Column
     private boolean genderSexualityTopics;
 
     @OneToMany

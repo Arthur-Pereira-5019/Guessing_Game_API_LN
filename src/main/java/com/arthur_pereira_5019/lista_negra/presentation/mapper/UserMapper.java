@@ -9,23 +9,19 @@ import com.arthur_pereira_5019.lista_negra.presentation.controller.UserSimpleExh
 import com.arthur_pereira_5019.lista_negra.presentation.dto.user.TeacherCreationDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.user.TeacherSimpleExhibitionDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.user.UserCreationDTO;
+import org.springframework.stereotype.Service;
 
+@Service
 public class UserMapper {
-    public User fromUserCreationDTO(UserCreationDTO userCreationDTO) {
-        Email email = new Email(userCreationDTO.getEmail());
-        Name name = new Name(userCreationDTO.getExhibitionName());
-        Password password = new Password(userCreationDTO.getPassword());
-        if(userCreationDTO instanceof TeacherCreationDTO teacherCreationDTO) {
-            return new Teacher(email, name, password);
-        }
-        throw new RuntimeException("Cannot create Abstract User!");
+    public Teacher fromTeacherCreationDTO(TeacherCreationDTO teacherCreationDTO) {
+        Email email = new Email(teacherCreationDTO.email());
+        Name name = new Name(teacherCreationDTO.exhibitionName());
+        Password password = new Password(teacherCreationDTO.password());
+        return new Teacher(email, name, password);
     }
 
-    public UserSimpleExhibitionDTO toUserSimpleExhibitionDTO(User user) {
-        if(user instanceof Teacher teacher) {
-            return new TeacherSimpleExhibitionDTO(user.getUsername(), user.getEmail().getValue(), user.getId());
-        }
-        throw new RuntimeException("Cannot create abstract User Simple Exhibition DTO!");
+    public TeacherSimpleExhibitionDTO toTeacherSimpleExhibitionDTO(Teacher user) {
+        return new TeacherSimpleExhibitionDTO(user.getUsername(), user.getEmail().getValue(), user.getId());
     }
 
 }

@@ -3,14 +3,7 @@ package com.arthur_pereira_5019.lista_negra.presentation.dto.user;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
-@JsonTypeInfo(
-        use = JsonTypeInfo.Id.NAME,
-        include = JsonTypeInfo.As.PROPERTY,
-        property = "userType"
-)
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = TeacherCreationDTO.class, name = "teacher"),
-})
+
 public abstract class UserCreationDTO {
 
     private final String email;

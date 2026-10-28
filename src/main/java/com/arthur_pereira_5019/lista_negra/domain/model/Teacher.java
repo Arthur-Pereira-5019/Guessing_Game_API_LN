@@ -4,6 +4,7 @@ import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Email;
 import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Name;
 import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Password;
 import com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy;
+import jakarta.persistence.Entity;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
@@ -12,6 +13,7 @@ import java.util.List;
 
 import static com.arthur_pereira_5019.lista_negra.domain.policy.UserPolicy.VERIFIED_TEACHER_AUTHORITIES;
 
+@Entity
 public class Teacher extends User{
     private boolean verifiedAccount = false;
 
