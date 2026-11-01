@@ -61,5 +61,13 @@ public abstract class User implements UserDetails {
         this.password = password;
     }
 
-    public abstract void verifyAccount();
+    public void verifyAccount() {
+        return;
+    }
+
+    @Override
+    public String getUsername() {
+        return this.getEmail().getValue();
+    }
+
 }

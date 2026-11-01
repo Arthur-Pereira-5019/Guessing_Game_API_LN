@@ -16,17 +16,19 @@ public class UserPolicy {
     public static final String SPECIAL_CHARACTER_REGEX = ".*[^a-zA-Z0-9].*";
 
     public static final Collection<? extends GrantedAuthority> TEACHER_AUTHORITIES = new ArrayList<>(List.of(
-            new SimpleGrantedAuthority("CREATE_MATCH"))
-    );
+            new SimpleGrantedAuthority("CREATE_MATCH")
+    ));
 
     public static final Collection<? extends GrantedAuthority> VERIFIED_TEACHER_AUTHORITIES = new ArrayList<>(List.of(
             new SimpleGrantedAuthority("CREATE_MATCH"),
-            new SimpleGrantedAuthority("SUGGEST"))
-    );
+            new SimpleGrantedAuthority("SUGGEST")
+    ));
 
     public static final Collection<? extends GrantedAuthority> ADMINISTRATOR_AUTHORITIES = new ArrayList<>(List.of(
-            new SimpleGrantedAuthority("MODERATE"))
-    );
+            new SimpleGrantedAuthority("ADMINISTRATOR"),
+            new SimpleGrantedAuthority("MODERATE"),
+            new SimpleGrantedAuthority("CREATE_CONTENT")
+    ));
 
     public static final int MIN_EMAIL_LENGTH = 4;
     public static final int MAX_EMAIL_LENGTH = 256;

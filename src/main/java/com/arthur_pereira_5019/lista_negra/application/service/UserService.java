@@ -25,17 +25,19 @@ public class UserService implements UserDetailsService {
         return userRepository.save(user);
     }
 
-    public void deleteUserById(Long id) {
+    public void deleteUserById(String id) {
         userRepository.delete(findUserById(id));
     }
 
-    public User findUserById(Long id) {
+    public User findUserById(String id) {
         return userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Couldn't find user with the provided Id."));
     }
 
-    public User verifyUserById(Long id) {
+    public User verifyUserById(String id) {
         User user = findUserById(id);
         user.verifyAccount();
         return saveUser(user);
     }
+
+
 }

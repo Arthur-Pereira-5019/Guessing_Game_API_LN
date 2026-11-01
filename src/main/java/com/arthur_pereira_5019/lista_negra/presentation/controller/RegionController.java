@@ -6,6 +6,7 @@ import com.arthur_pereira_5019.lista_negra.presentation.dto.region.RegionCreatio
 import com.arthur_pereira_5019.lista_negra.presentation.dto.region.SimplifiedRegionExhibitionDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.mapper.RegionMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController()
@@ -17,6 +18,7 @@ public class RegionController {
     @Autowired
     private RegionMapper regionMapper;
 
+    @PreAuthorize(value = "hasRole('CREATE_CONTENT')")
     @PostMapping("create")
     public SimplifiedRegionExhibitionDTO createRegion(RegionCreationDTO regionCreationDTO) {
         Region region = regionMapper.fromRegionCreation(regionCreationDTO);
@@ -24,12 +26,14 @@ public class RegionController {
         return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
     }
 
+    @PreAuthorize(value = "hasRole('CREATE_CONTENT')")
     @GetMapping("find/{idA}")
     public SimplifiedRegionExhibitionDTO findRegion(@PathVariable("id") Long id) {
         Region persistedRegion = regionService.findRegionById(id);
         return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
     }
 
+    @PreAuthorize(value = "hasRole('CREATE_CONTENT')")
     @DeleteMapping("delete")
     public SimplifiedRegionExhibitionDTO deleteRegion(RegionCreationDTO regionCreationDTO) {
         Region region = regionMapper.fromRegionCreation(regionCreationDTO);
@@ -37,12 +41,14 @@ public class RegionController {
         return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
     }
 
+    @PreAuthorize(value = "hasRole('CREATE_CONTENT')")
     @PutMapping("append/{idA}/{idB}")
     public SimplifiedRegionExhibitionDTO appendRegion(@PathVariable("idA") Long idA, @PathVariable("idB") Long idB) {
         Region persistedRegion = regionService.appendSubRegion(idA, idB);
         return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
     }
 
+    @PreAuthorize(value = "hasRole('CREATE_CONTENT')")
     @PutMapping("detach/{idA}/{idB}")
     public SimplifiedRegionExhibitionDTO detachRegion(@PathVariable("idA") Long idA, @PathVariable("idB") Long idB) {
         Region persistedRegion = regionService.removeSubRegion(idA, idB);

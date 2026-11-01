@@ -28,11 +28,6 @@ public class Teacher extends User{
     }
 
     @Override
-    public String getUsername() {
-        return this.getEmail().getValue();
-    }
-
-    @Override
     public void verifyAccount() {
         verifiedAccount = true;
     }

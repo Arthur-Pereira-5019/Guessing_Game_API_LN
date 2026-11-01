@@ -4,6 +4,7 @@ import com.arthur_pereira_5019.lista_negra.domain.model.Region;
 import com.arthur_pereira_5019.lista_negra.domain.repository.RegionRepository;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 @Service
