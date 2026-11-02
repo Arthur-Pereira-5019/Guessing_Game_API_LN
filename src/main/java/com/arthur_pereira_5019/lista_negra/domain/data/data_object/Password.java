@@ -14,6 +14,7 @@ public class Password {
     private String password;
 
     public Password(String password) {
+        password = password.trim();
         validate(password);
         this.password = encrypt(password);
     }

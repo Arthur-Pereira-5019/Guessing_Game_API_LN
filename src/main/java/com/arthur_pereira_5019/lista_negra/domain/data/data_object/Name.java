@@ -13,6 +13,7 @@ public class Name {
     private String name;
 
     public Name(String name) {
+        name = name.trim();
         validateName(name);
         this.name = name;
     }

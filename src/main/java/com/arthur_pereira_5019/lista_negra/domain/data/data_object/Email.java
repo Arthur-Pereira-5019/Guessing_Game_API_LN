@@ -13,6 +13,7 @@ public class Email {
     private String email;
 
     public Email(String email) {
+        email = email.trim();
         validate(email);
         this.email = email;
     }

@@ -1,6 +1,7 @@
 package com.arthur_pereira_5019.lista_negra.presentation.controller;
 
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainException;
+import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DuplicatedResourceException;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ExceptionResult;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ServerSideException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -48,6 +49,11 @@ public class ExceptionControllerAdvice {
 
     @ExceptionHandler(DomainException.class)
     public final ResponseEntity<ExceptionResult> handleDomainExceptions(Exception ex, WebRequest request) {
+        return handlerDefaultResult(ex, request);
+    }
+
+    @ExceptionHandler(DuplicatedResourceException.class)
+    public final ResponseEntity<ExceptionResult> handleDuplicatedResourceExceptions(Exception ex, WebRequest request) {
         return handlerDefaultResult(ex, request);
     }
 
