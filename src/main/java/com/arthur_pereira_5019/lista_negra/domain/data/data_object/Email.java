@@ -13,9 +13,7 @@ public class Email {
     private String email;
 
     public Email(String email) {
-        email = email.trim();
-        validate(email);
-        this.email = email;
+        this.email = validate(email);
     }
 
     protected Email() {
@@ -26,17 +24,18 @@ public class Email {
     }
 
     public void setValue(String email) {
-        validate(email);
-        this.email = email;
+        this.email = validate(email);
     }
 
-    private void validate(String email) {
+    private String validate(String email) {
         if(email == null || email.isBlank()) {
             throw new DomainException("E-Mail cannot be empty or null!");
         }
+        email = email.trim();
         int length = email.length();
         if(length < MIN_EMAIL_LENGTH || length > MAX_EMAIL_LENGTH || !email.matches(EMAIL_REGEX)) {
             throw new DomainException("Please provide an valid E-Mail!");
         }
+        return email;
     }
 }

@@ -56,13 +56,13 @@ public class Region {
     public void appendRegion(Region region) {
         region.setSuperRegion(this);
         if(region.getRegionLevel().level != regionLevel.level-1) {
-            throw new DomainException("An Sub Region may only be appended if it's directly one level above the Super region.");
+            throw new DomainException("A Sub Region may only be appended if it's directly one level above the Super region.");
         }
         subRegions.add(region);
     }
 
-    public void removeRegion(Region region) {
-        subRegions.remove(region);
+    public boolean removeRegion(Region region) {
+        return subRegions.remove(region);
     }
 
     public List<Region> getSubRegions() {

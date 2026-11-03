@@ -2,6 +2,7 @@ package com.arthur_pereira_5019.lista_negra.application.service;
 
 import com.arthur_pereira_5019.lista_negra.domain.model.Region;
 import com.arthur_pereira_5019.lista_negra.domain.repository.RegionRepository;
+import com.arthur_pereira_5019.lista_negra.infrastructure.exception.BadOperationException;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,8 +27,10 @@ public class RegionService {
     public Region removeSubRegion(Long idA, Long idB) {
         Region regionA = findRegionById(idA);
         Region regionB = findRegionById(idB);
-        regionA.removeRegion(regionB);
-        return saveRegion(regionA);
+        if(regionA.removeRegion(regionB)) {
+            return saveRegion(regionA);
+        }
+        throw new BadOperationException("Can't detach sub region as the regions aren't related!");
     }
 
     public void deleteRegion(Long id) {

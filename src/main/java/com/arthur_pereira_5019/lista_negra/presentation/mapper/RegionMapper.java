@@ -17,7 +17,10 @@ public class RegionMapper {
     }
 
     public SimplifiedRegionExhibitionDTO toSimplifiedRegionExhibition(Region region) {
-        return new SimplifiedRegionExhibitionDTO(region.getId(), region.getName().getValue(), toNoDepthRegionExhibition(region), toNoDepthRegionExhibitionList(region.getSubRegions()), region.getRegionLevel());
+        if(region == null) {
+            return null;
+        }
+        return new SimplifiedRegionExhibitionDTO(region.getId(), region.getName().getValue(), toNoDepthRegionExhibition(region.getSuperRegion()), toNoDepthRegionExhibitionList(region.getSubRegions()), region.getRegionLevel());
     }
 
     public List<NoDepthRegionExhibitionDTO> toNoDepthRegionExhibitionList(List<Region> regions) {
@@ -25,6 +28,9 @@ public class RegionMapper {
     }
 
     public NoDepthRegionExhibitionDTO toNoDepthRegionExhibition(Region region) {
+        if(region == null) {
+            return null;
+        }
         return new NoDepthRegionExhibitionDTO(region.getId(), region.getName().getValue(), region.getRegionLevel());
     }
 

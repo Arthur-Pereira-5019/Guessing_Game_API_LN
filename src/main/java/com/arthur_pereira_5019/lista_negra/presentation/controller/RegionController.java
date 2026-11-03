@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import static org.springframework.security.authorization.AuthorityReactiveAuthorizationManager.hasRole;
+
 @RestController()
 @RequestMapping("/api/region/")
 public class RegionController {
@@ -20,14 +22,14 @@ public class RegionController {
 
     @PreAuthorize(value = "hasRole('CREATE_CONTENT')")
     @PostMapping("create")
-    public SimplifiedRegionExhibitionDTO createRegion(RegionCreationDTO regionCreationDTO) {
+    public SimplifiedRegionExhibitionDTO createRegion(@RequestBody RegionCreationDTO regionCreationDTO) {
         Region region = regionMapper.fromRegionCreation(regionCreationDTO);
         Region persistedRegion = regionService.saveRegion(region);
         return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
     }
 
     @PreAuthorize(value = "hasRole('CREATE_CONTENT')")
-    @GetMapping("find/{idA}")
+    @GetMapping("find/{id}")
     public SimplifiedRegionExhibitionDTO findRegion(@PathVariable("id") Long id) {
         Region persistedRegion = regionService.findRegionById(id);
         return regionMapper.toSimplifiedRegionExhibition(persistedRegion);
@@ -35,7 +37,7 @@ public class RegionController {
 
     @PreAuthorize(value = "hasRole('CREATE_CONTENT')")
     @DeleteMapping("delete")
-    public SimplifiedRegionExhibitionDTO deleteRegion(RegionCreationDTO regionCreationDTO) {
+    public SimplifiedRegionExhibitionDTO deleteRegion(@RequestBody RegionCreationDTO regionCreationDTO) {
         Region region = regionMapper.fromRegionCreation(regionCreationDTO);
         Region persistedRegion = regionService.saveRegion(region);
         return regionMapper.toSimplifiedRegionExhibition(persistedRegion);

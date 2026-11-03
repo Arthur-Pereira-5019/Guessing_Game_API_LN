@@ -14,9 +14,7 @@ public class Password {
     private String password;
 
     public Password(String password) {
-        password = password.trim();
-        validate(password);
-        this.password = encrypt(password);
+        this.password = encrypt(validate(password));
     }
 
     public Password() {
@@ -27,14 +25,14 @@ public class Password {
     }
 
     public void setValue(String password) {
-        validate(password);
-        this.password = password;
+        this.password = encrypt(validate(password));
     }
 
-    private void validate(String password) {
+    private String validate(String password) {
         if(password == null || password.isBlank()) {
             throw new DomainException("Password cannot be empty or null!");
         }
+        password = password.trim();
         int length = password.length();
         if(length < MIN_PASSWORD_LENGTH) {
             throw new DomainException("An password must have at least 8 characters!");
@@ -51,6 +49,7 @@ public class Password {
         if(!password.matches(SPECIAL_CHARACTER_REGEX)) {
             throw new DomainException("Password must contain at least one special character!");
         }
+        return password;
     }
 
     public String encrypt(String rawPassword) {

@@ -1,9 +1,6 @@
 package com.arthur_pereira_5019.lista_negra.presentation.controller;
 
-import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DomainException;
-import com.arthur_pereira_5019.lista_negra.infrastructure.exception.DuplicatedResourceException;
-import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ExceptionResult;
-import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ServerSideException;
+import com.arthur_pereira_5019.lista_negra.infrastructure.exception.*;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -59,6 +56,11 @@ public class ExceptionControllerAdvice {
 
     @ExceptionHandler(ServerSideException.class)
     public final ResponseEntity<ExceptionResult> handleServersideExceptions(Exception ex, WebRequest request) {
+        return handlerDefaultResult(ex, request);
+    }
+
+    @ExceptionHandler(BadOperationException.class)
+    public final ResponseEntity<ExceptionResult> handleBadOperationException(Exception ex, WebRequest request) {
         return handlerDefaultResult(ex, request);
     }
 

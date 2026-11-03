@@ -18,6 +18,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+
 @RestController
 @RequestMapping("/api/user")
 public class UserController {
@@ -56,11 +58,22 @@ public class UserController {
     }
 
     @PreAuthorize("isAuthenticated()")
-    @GetMapping("/find/{id}")
+    @GetMapping("/find_teacher/{id}")
     public TeacherSimpleExhibitionDTO findTeacherById(@PathVariable("id") String id) {
         User user = userService.findUserById(id);
         if(user instanceof Teacher teacher) {
             return userMapper.toTeacherSimpleExhibitionDTO(teacher);
+        }
+        throw new ResourceNotFoundException("Couldn't find user with the provided Id.");
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/find_admin/{id}")
+    public AdministratorSimpleExhibitionDTO findAdminById(@PathVariable("id") String id) {
+        User user = userService.findUserById(id);
+        if(user instanceof Administrator administrator) {
+            System.out.println(new ArrayList<>(user.getAuthorities()).getFirst());
+            return userMapper.toAdministratorSimpleExhibitionDTO(administrator);
         }
         throw new ResourceNotFoundException("Couldn't find user with the provided Id.");
     }
