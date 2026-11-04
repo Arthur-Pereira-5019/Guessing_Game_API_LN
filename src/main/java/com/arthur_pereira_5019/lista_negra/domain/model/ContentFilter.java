@@ -76,7 +76,19 @@ public class ContentFilter {
     }
 
 
-    public boolean matchesSuperFilter(ContentFilter superFilter) {
+    /**
+     * This method should be called by a higher level object to test if the ContentFilter of that object would allow
+     * an object which contains this ContentFilter.<br>
+     * For this ContentFilter being allowed on the superFilter it should meet the following criteria: <br>
+     * - If the superFilter doesn't accept afro religious topics, this ContentFilter shouldn't accept too;  <br>
+     * - If the superFilter doesn't accept gender topics, this ContentFilter shouldn't accept too;  <br>
+     * - If the superFilter doesn't accept gender and sexuality topics, this ContentFilter shouldn't accept too;  <br>
+     * - This Advisory Rating must be lower than the superFilter Advisory Rating;  <br>
+     * - If this ContentFilter have at least one Region, then the superfilter must also have at least one of those Regions;  <br>
+     * @param superFilter The ContentFilter used by an object which is trying to accept an object which contains this ContentFilter.
+     * @return true if the object with this ContentFilter attached should be accepted on an object with the superFilter attached.
+     */
+    public boolean isAllowedBy(ContentFilter superFilter) {
         if(!superFilter.isAfroReligiousTopics() && this.afroReligiousTopics) {
             return false;
         }
@@ -90,6 +102,9 @@ public class ContentFilter {
             return false;
         }
         List<Region> superRegions = superFilter.getFilterRegions();
-        return !(superRegions != null & superRegions.stream().noneMatch(x -> filterRegions.contains(x)));
+        if(filterRegions.isEmpty()) {
+            return true;
+        }
+        return filterRegions.stream().anyMatch(superRegions::contains);
     }
 }
