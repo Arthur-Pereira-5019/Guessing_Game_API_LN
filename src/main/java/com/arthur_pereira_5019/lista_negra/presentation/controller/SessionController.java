@@ -1,7 +1,7 @@
 package com.arthur_pereira_5019.lista_negra.presentation.controller;
 
 import com.arthur_pereira_5019.lista_negra.application.service.UserService;
-import com.arthur_pereira_5019.lista_negra.domain.model.User;
+import com.arthur_pereira_5019.lista_negra.domain.model.user.User;
 import com.arthur_pereira_5019.lista_negra.infrastructure.configuration.TokenService;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.session.LoginDTO;
 import com.arthur_pereira_5019.lista_negra.presentation.mapper.UserMapper;

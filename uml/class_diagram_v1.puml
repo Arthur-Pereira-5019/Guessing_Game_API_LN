@@ -195,7 +195,6 @@ class Carta {
 - List<Dica> dicas
 - CategoriaCarta categoriaCarta
 - int dificuldade
-+ int obterTempoLeitura()
 + boolean eDificil()
 }
 Carta --* Dica
@@ -213,6 +212,7 @@ HISTÓRIA
 class Dica {
 - String textoBase
 - TermoDica termosAssociados
++ int obterTempoLeitura()
 }
 
 Dica --* TermoDica

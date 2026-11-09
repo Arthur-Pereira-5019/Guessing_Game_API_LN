@@ -1,4 +1,4 @@
-package com.arthur_pereira_5019.lista_negra.domain.model;
+package com.arthur_pereira_5019.lista_negra.domain.model.user;
 
 import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Email;
 import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Name;

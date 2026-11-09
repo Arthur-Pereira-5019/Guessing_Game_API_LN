@@ -1,9 +1,9 @@
 package com.arthur_pereira_5019.lista_negra.presentation.controller;
 
 import com.arthur_pereira_5019.lista_negra.application.service.UserService;
-import com.arthur_pereira_5019.lista_negra.domain.model.Administrator;
-import com.arthur_pereira_5019.lista_negra.domain.model.Teacher;
-import com.arthur_pereira_5019.lista_negra.domain.model.User;
+import com.arthur_pereira_5019.lista_negra.domain.model.user.Administrator;
+import com.arthur_pereira_5019.lista_negra.domain.model.user.Teacher;
+import com.arthur_pereira_5019.lista_negra.domain.model.user.User;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ResourceNotFoundException;
 import com.arthur_pereira_5019.lista_negra.infrastructure.exception.ServerSideException;
 import com.arthur_pereira_5019.lista_negra.presentation.dto.user.AdministratorCreationDTO;
