@@ -1,5 +1,0 @@
-package com.arthur_pereira_5019.lista_negra.presentation.dto.user;
-
-
-public record TeacherSimpleExhibitionDTO(String name, String email, String id) {
-}

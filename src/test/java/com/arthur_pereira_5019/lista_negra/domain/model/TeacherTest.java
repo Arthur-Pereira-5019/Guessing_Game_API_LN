@@ -1,9 +1,9 @@
 package com.arthur_pereira_5019.lista_negra.domain.model;
 
-import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Email;
-import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Name;
-import com.arthur_pereira_5019.lista_negra.domain.data.data_object.Password;
-import com.arthur_pereira_5019.lista_negra.domain.model.user.Teacher;
+import com.arthur_pereira_5019.lista_negra.common.domain.data.data_object.Email;
+import com.arthur_pereira_5019.lista_negra.common.domain.data.data_object.Name;
+import com.arthur_pereira_5019.lista_negra.common.domain.data.data_object.Password;
+import com.arthur_pereira_5019.lista_negra.user.domain.model.Teacher;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
