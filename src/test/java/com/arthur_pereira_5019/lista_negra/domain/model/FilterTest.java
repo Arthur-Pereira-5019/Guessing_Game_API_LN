@@ -2,7 +2,7 @@ package com.arthur_pereira_5019.lista_negra.domain.model;
 
 import com.arthur_pereira_5019.lista_negra.common.domain.data.data_object.Name;
 import com.arthur_pereira_5019.lista_negra.filter.domain.enumerated.AdvisoryRating;
-import com.arthur_pereira_5019.lista_negra.card.domain.enumerated.RegionLevel;
+import com.arthur_pereira_5019.lista_negra.card.domain.data.enumerated.RegionLevel;
 import com.arthur_pereira_5019.lista_negra.filter.domain.model.ContentFilter;
 import com.arthur_pereira_5019.lista_negra.filter.domain.model.Region;
 import org.junit.jupiter.api.Test;

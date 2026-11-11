@@ -1,4 +1,4 @@
-package com.arthur_pereira_5019.lista_negra.card.domain.entity;
+package com.arthur_pereira_5019.lista_negra.card.domain.model;
 
 import com.arthur_pereira_5019.lista_negra.common.domain.model.common.Readable;
 import jakarta.persistence.GeneratedValue;

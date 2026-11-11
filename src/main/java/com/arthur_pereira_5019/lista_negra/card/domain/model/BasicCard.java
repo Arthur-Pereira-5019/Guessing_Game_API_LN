@@ -1,6 +1,6 @@
-package com.arthur_pereira_5019.lista_negra.card.domain.entity;
+package com.arthur_pereira_5019.lista_negra.card.domain.model;
 
-import com.arthur_pereira_5019.lista_negra.card.domain.enumerated.CardCategory;
+import com.arthur_pereira_5019.lista_negra.card.domain.data.enumerated.CardCategory;
 import com.arthur_pereira_5019.lista_negra.filter.domain.model.ContentFilter;
 import com.arthur_pereira_5019.lista_negra.common.domain.model.StudyMaterial;
 import jakarta.persistence.OneToMany;

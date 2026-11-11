@@ -1,4 +1,4 @@
-package com.arthur_pereira_5019.lista_negra.card.domain.enumerated;
+package com.arthur_pereira_5019.lista_negra.card.domain.data.enumerated;
 
 public enum TipTermType {
     SEARCH_TERM("Pergunte ao jogador da vez se ele sabe o significado desse termo, em caso de acerto, conceda a pontuação extra."),

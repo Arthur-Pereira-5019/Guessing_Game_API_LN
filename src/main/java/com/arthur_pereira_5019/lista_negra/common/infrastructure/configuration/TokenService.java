@@ -1,6 +1,6 @@
 package com.arthur_pereira_5019.lista_negra.common.infrastructure.configuration;
 
-import com.arthur_pereira_5019.lista_negra.common.infrastructure.exception.TokenGenerationException;
+import com.arthur_pereira_5019.lista_negra.user.infraestructure.exception.TokenGenerationException;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;

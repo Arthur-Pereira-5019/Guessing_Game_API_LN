@@ -1,4 +1,4 @@
-package com.arthur_pereira_5019.lista_negra.common.infrastructure.exception;
+package com.arthur_pereira_5019.lista_negra.user.infraestructure.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
