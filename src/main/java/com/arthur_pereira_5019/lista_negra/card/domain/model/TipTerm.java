@@ -2,10 +2,7 @@ package com.arthur_pereira_5019.lista_negra.card.domain.model;
 
 import com.arthur_pereira_5019.lista_negra.card.domain.data.enumerated.TipTermType;
 import com.arthur_pereira_5019.lista_negra.common.infrastructure.exception.DomainException;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import static com.arthur_pereira_5019.lista_negra.card.domain.policy.MeaningPolicy.WORD_MAXIMUM_LENGTH;
 import static com.arthur_pereira_5019.lista_negra.card.domain.policy.TipTermPolicy.MAX_TIP_TERM_EXTRA_PUNCTUATION;
@@ -16,7 +13,7 @@ public class TipTerm {
     @GeneratedValue
     private Long id;
 
-    @Column
+    @ManyToOne
     private Meaning meaning;
 
     @Column
@@ -29,6 +26,9 @@ public class TipTerm {
         setAssociatedPunctuation(associatedPunctuation);
         this.meaning = meaning;
         this.tipTermType = tipTermType;
+    }
+
+    protected TipTerm() {
     }
 
     public int getAssociatedPunctuation() {
@@ -55,5 +55,9 @@ public class TipTerm {
 
     public Long getId() {
         return id;
+    }
+
+    public Meaning getMeaning() {
+        return meaning;
     }
 }

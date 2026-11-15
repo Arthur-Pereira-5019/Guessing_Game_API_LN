@@ -27,6 +27,9 @@ public class Meaning {
         trimAndSetText(text);
     }
 
+    protected Meaning() {
+    }
+
     public void validateDefinitionNumber(int definition) {
         if(definition <= 0) {
             throw new DomainException("Definition must be a positive value!");
@@ -47,7 +50,7 @@ public class Meaning {
 
     public void trimAndSetText(String text) {
         if(text == null || text.isBlank()) {
-            throw new DomainException("text cannot be null or blank!");
+            throw new DomainException("Text cannot be null or blank!");
         }
         text = text.trim();
         if(text.length() > MEANING_MAXIMUM_LENGTH) {

@@ -30,7 +30,7 @@ public class UserPolicy {
             new SimpleGrantedAuthority("ROLE_CREATE_CONTENT")
     ));
 
-    public static final int MIN_EMAIL_LENGTH = 4;
+    public static final int MIN_EMAIL_LENGTH = 8;
     public static final int MAX_EMAIL_LENGTH = 256;
     public static final String EMAIL_REGEX = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$";
 }
