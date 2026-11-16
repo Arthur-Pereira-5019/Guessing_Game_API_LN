@@ -17,9 +17,8 @@ public abstract class GenericCardWithMaterial extends GenericCard{
     protected GenericCardWithMaterial() {
     }
 
-    public GenericCardWithMaterial(ContentFilter contentFilter, StudyMaterial studyMaterial) {
+    public GenericCardWithMaterial(ContentFilter contentFilter) {
         super(contentFilter);
-        this.studyMaterial = studyMaterial;
     }
 
     public StudyMaterial getStudyMaterial() {

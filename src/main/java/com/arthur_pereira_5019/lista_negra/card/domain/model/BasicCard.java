@@ -11,6 +11,7 @@ import java.util.List;
 
 import static com.arthur_pereira_5019.lista_negra.card.domain.policy.CardPolicy.*;
 
+@Entity
 public class BasicCard extends GenericCardWithMaterial{
     @Embedded
     private Name cardName;
@@ -27,8 +28,8 @@ public class BasicCard extends GenericCardWithMaterial{
     @Column
     private int difficulty;
 
-    public BasicCard(ContentFilter contentFilter, StudyMaterial studyMaterial, CardCategory cardCategory, int difficulty, Name cardName, List<Name> otherNames, List<Tip> tips) {
-        super(contentFilter, studyMaterial);
+    public BasicCard(ContentFilter contentFilter, CardCategory cardCategory, int difficulty, Name cardName, List<Name> otherNames, List<Tip> tips) {
+        super(contentFilter);
         this.cardCategory = cardCategory;
         setDifficulty(difficulty);
         this.cardName = cardName;

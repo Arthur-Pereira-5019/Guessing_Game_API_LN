@@ -2,8 +2,8 @@ package com.arthur_pereira_5019.lista_negra.filter.presentation.controller;
 
 import com.arthur_pereira_5019.lista_negra.filter.application.service.RegionService;
 import com.arthur_pereira_5019.lista_negra.filter.domain.model.Region;
-import com.arthur_pereira_5019.lista_negra.common.presentation.dto.region.RegionCreationDTO;
-import com.arthur_pereira_5019.lista_negra.common.presentation.dto.region.SimplifiedRegionExhibitionDTO;
+import com.arthur_pereira_5019.lista_negra.filter.presentation.dto.RegionCreationDTO;
+import com.arthur_pereira_5019.lista_negra.filter.presentation.dto.SimplifiedRegionExhibitionDTO;
 import com.arthur_pereira_5019.lista_negra.filter.presentation.mapper.RegionMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
