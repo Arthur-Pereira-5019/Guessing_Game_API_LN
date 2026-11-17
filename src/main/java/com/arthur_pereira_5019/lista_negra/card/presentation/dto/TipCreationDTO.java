@@ -4,5 +4,5 @@ import org.springframework.data.util.Pair;
 
 import java.util.List;
 
-public record TipCreationDTO(String baseText, List<Pair<String, Integer>> associatedTerms) {
+public record TipCreationDTO(String baseText, List<TipTermCreationDTO> associatedTerms) {
 }

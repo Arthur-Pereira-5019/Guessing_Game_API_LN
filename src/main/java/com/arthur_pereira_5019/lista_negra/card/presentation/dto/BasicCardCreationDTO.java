@@ -2,6 +2,7 @@ package com.arthur_pereira_5019.lista_negra.card.presentation.dto;
 
 import com.arthur_pereira_5019.lista_negra.card.domain.data.enumerated.CardCategory;
 import com.arthur_pereira_5019.lista_negra.filter.domain.model.ContentFilter;
+import com.arthur_pereira_5019.lista_negra.filter.presentation.dto.ContentFilterCreationDTO;
 
 import java.util.List;
 
@@ -12,7 +13,7 @@ public class BasicCardCreationDTO extends CardCreationDTO{
     private CardCategory cardCategory;
     private int difficulty;
 
-    public BasicCardCreationDTO(ContentFilter contentFilter) {
+    public BasicCardCreationDTO(ContentFilterCreationDTO contentFilter) {
         super(contentFilter);
     }
 
